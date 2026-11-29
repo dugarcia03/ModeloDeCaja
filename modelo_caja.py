@@ -88,15 +88,25 @@ W_KM = 40.0   # ancho de la caja [km]
 #
 # Nota sobre la Tabla 6.3 (VOC/NOx): esas constantes son de reacciones de
 # SEGUNDO orden [cm3/(molec s)]; para usarlas como k1 efectivo de primer orden
-# habria que multiplicarlas por la concentracion de la otra especie (p.ej. para
-# NO + O3, multiplicar por [O3]). Por eso NO se usan directamente aqui; el k1
-# efectivo se deja como un parametro agregado y editable.
+# hay que multiplicarlas por la concentracion de la otra especie reactante.
+#
+# ----- DERIVACION DEL k1 DE NOx A PARTIR DE LA TABLA 6.3 (RAMA LITERATURA) -----
+# El sumidero neto de NOx en la troposfera urbana durante el dia es la reaccion
+# 4 de la Tabla 6.3:   OH + NO2 --(M)--> HNO3 ,  con
+#     k4 = 1.1e-11 cm3/(molecula s)   (a 298 K, 1 atm).
+# Para convertirla en un k1 efectivo de PRIMER orden sobre NOx se multiplica por
+# la concentracion tipica de radical OH diurno:
+#     [OH] ~ 1.0e6 moleculas/cm3   (valor estandar de literatura urbana).
+#     k1 = k4 * [OH] = 1.1e-11 * 1.0e6 = 1.1e-5 1/s.
+#     k1 = 1.1e-5 1/s * 3600 s/h ~= 0.040 1/h   (promedio efectivo 24 h;
+#          de noche no hay OH, por eso el valor diurno ~0.08 1/h se promedia).
+# Por eso NOX = 0.040 1/h en esta rama (constante de literatura, no ajustada).
 K1_POR_CONTAMINANTE = {
     "CO":   0.0,
     "PM25": 0.0,
     "PM10": 0.0,
-    "NOX":  0.0,   # reactivo; p.ej. activar ~0.3  (decaimiento efectivo diurno)
-    "SO2":  0.0,   # reactivo; p.ej. activar ~0.02 (oxidacion lenta a sulfato)
+    "NOX":  0.040,  # k1 efectivo de literatura (Tabla 6.3, reaccion 4: OH+NO2)
+    "SO2":  0.0,    # reactivo; p.ej. activar ~0.02 (oxidacion lenta a sulfato)
 }
 
 # ---- Zona horaria de la capa de mezcla (ERA5) ----
