@@ -86,6 +86,16 @@ W_KM = 40.0   # ancho de la caja [km]
 #                     comentados, valores efectivos tipicos de literatura listos
 #                     para activar si se desea un tratamiento reactivo.
 #
+# ----- AJUSTE EMPIRICO DE k1 (RAMA 'nox-ajuste-k') -----
+# El script 'ajuste_k_nox.py' barre k1 de NOx y busca el valor que MINIMIZA el
+# RMSE frente a los datos de la estacion CAR. Resultado del barrido (semana
+# 13-19 marzo 2023): el RMSE crece de forma monotona con k1, por lo que el
+# OPTIMO es k1 = 0.0 1/h. Interpretacion: el modelo ya SOBREESTIMA NOx
+# (MBE = +34 ppb con k1=0); como en esta ecuacion el termino u/L - k1 aparece en
+# el denominador del estado estacionario, un sumidero (-k1*C) hace SUBIR la
+# concentracion simulada en vez de bajarla, empeorando el ajuste. Por eso, para
+# reproducir mejor los datos experimentales, k1 ajustado de NOx = 0.0 1/h.
+#
 # Nota sobre la Tabla 6.3 (VOC/NOx): esas constantes son de reacciones de
 # SEGUNDO orden [cm3/(molec s)]; para usarlas como k1 efectivo de primer orden
 # habria que multiplicarlas por la concentracion de la otra especie (p.ej. para
@@ -95,7 +105,7 @@ K1_POR_CONTAMINANTE = {
     "CO":   0.0,
     "PM25": 0.0,
     "PM10": 0.0,
-    "NOX":  0.0,   # reactivo; p.ej. activar ~0.3  (decaimiento efectivo diurno)
+    "NOX":  0.0,   # k1 AJUSTADO (min RMSE vs CAR, ver ajuste_k_nox.py) = 0.0 1/h
     "SO2":  0.0,   # reactivo; p.ej. activar ~0.02 (oxidacion lenta a sulfato)
 }
 
